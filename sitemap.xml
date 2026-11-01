@@ -2,9 +2,15 @@
 <urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">
   <url>
     <loc>https://jeetprakash.github.io/</loc>
-    <lastmod>2026-10-18</lastmod>
+    <lastmod>2026-11-01</lastmod>
     <changefreq>weekly</changefreq>
     <priority>1.0</priority>
+  </url>
+  <url>
+    <loc>https://jeetprakash.github.io/posts/2026/11/isp-vs-lsp-how-they-are-related/</loc>
+    <lastmod>2026-11-01</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.8</priority>
   </url>
   <url>
     <loc>https://jeetprakash.github.io/posts/2026/10/concurrency-vs-parallelism/</loc>
@@ -87,6 +93,11 @@
     <priority>0.5</priority>
   </url>
   <url>
+    <loc>https://jeetprakash.github.io/tag/clean-code/</loc>
+    <changefreq>weekly</changefreq>
+    <priority>0.5</priority>
+  </url>
+  <url>
     <loc>https://jeetprakash.github.io/tag/concurrency/</loc>
     <changefreq>weekly</changefreq>
     <priority>0.5</priority>
@@ -103,6 +114,11 @@
   </url>
   <url>
     <loc>https://jeetprakash.github.io/tag/design patterns/</loc>
+    <changefreq>weekly</changefreq>
+    <priority>0.5</priority>
+  </url>
+  <url>
+    <loc>https://jeetprakash.github.io/tag/design-patterns/</loc>
     <changefreq>weekly</changefreq>
     <priority>0.5</priority>
   </url>
@@ -177,6 +193,11 @@
     <priority>0.5</priority>
   </url>
   <url>
+    <loc>https://jeetprakash.github.io/tag/oop/</loc>
+    <changefreq>weekly</changefreq>
+    <priority>0.5</priority>
+  </url>
+  <url>
     <loc>https://jeetprakash.github.io/tag/pacelc/</loc>
     <changefreq>weekly</changefreq>
     <priority>0.5</priority>
@@ -218,6 +239,11 @@
   </url>
   <url>
     <loc>https://jeetprakash.github.io/tag/software/</loc>
+    <changefreq>weekly</changefreq>
+    <priority>0.5</priority>
+  </url>
+  <url>
+    <loc>https://jeetprakash.github.io/tag/solid/</loc>
     <changefreq>weekly</changefreq>
     <priority>0.5</priority>
   </url>

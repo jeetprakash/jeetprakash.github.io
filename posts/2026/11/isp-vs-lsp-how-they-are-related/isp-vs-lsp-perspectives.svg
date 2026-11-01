@@ -1,0 +1,100 @@
+<svg viewBox="0 0 920 420" width="100%" height="100%" xmlns="http://www.w3.org/2000/svg">
+  <defs>
+    <style>
+      text { font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif; }
+      .code-font { font-family: 'Fira Code', Consolas, Monaco, monospace; }
+    </style>
+    <filter id="shadow" x="-5%" y="-5%" width="110%" height="115%" filterUnits="userSpaceOnUse">
+      <feDropShadow dx="0" dy="2" stdDeviation="3" flood-color="#000000" flood-opacity="0.06" />
+    </filter>
+    <marker id="arr-blue" markerWidth="8" markerHeight="6" refX="7" refY="3" orient="auto">
+      <polygon points="0 0, 8 3, 0 6" fill="#0284c7" />
+    </marker>
+    <marker id="arr-purple" markerWidth="8" markerHeight="6" refX="7" refY="3" orient="auto">
+      <polygon points="0 0, 8 3, 0 6" fill="#9333ea" />
+    </marker>
+  </defs>
+
+  <!-- Background Canvas -->
+  <rect width="920" height="420" rx="10" fill="#f8fafc" stroke="#e2e8f0" stroke-width="1" />
+
+  <!-- Top Title Banner -->
+  <g transform="translate(185, 16)" filter="url(#shadow)">
+    <rect width="550" height="34" rx="6" fill="#0f172a" />
+    <text x="275" y="22" font-size="12" font-weight="700" fill="#ffffff" text-anchor="middle" letter-spacing="0.04em">CONTRACT DUALITY: CALLER-CENTRIC (ISP) VS. CALLEE-CENTRIC (LSP)</text>
+  </g>
+
+  <!-- LEFT CARD: CALLER-CENTRIC (ISP) -->
+  <g transform="translate(30, 65)">
+    <!-- Card Base -->
+    <rect width="415" height="335" rx="10" fill="#ffffff" stroke="#93c5fd" stroke-width="1.5" filter="url(#shadow)" />
+    
+    <!-- Card Header Banner -->
+    <rect width="415" height="48" rx="10" fill="#eff6ff" />
+    <rect y="38" width="415" height="10" fill="#eff6ff" />
+    <line x1="0" y1="48" x2="415" y2="48" stroke="#bfdbfe" stroke-width="1" />
+    <text x="207" y="24" font-size="13" font-weight="800" fill="#1e40af" text-anchor="middle">INTERFACE SEGREGATION PRINCIPLE (ISP)</text>
+    <text x="207" y="40" font-size="10" font-weight="600" fill="#3b82f6" text-anchor="middle">PERSPECTIVE: THE CALLER (CLIENT LOOKING INWARD)</text>
+
+    <!-- Caller Box -->
+    <rect x="35" y="65" width="345" height="46" rx="6" fill="#f0f9ff" stroke="#38bdf8" stroke-width="1.2" />
+    <text x="207" y="87" font-size="12" font-weight="700" fill="#0369a1" text-anchor="middle">Client / Caller Module</text>
+    <text x="207" y="102" font-size="9.5" fill="#0284c7" text-anchor="middle">(e.g., InvoiceBillingService &#8226; consumes only print)</text>
+
+    <!-- Downward Arrow -->
+    <line x1="207" y1="111" x2="207" y2="188" stroke="#0284c7" stroke-width="2" marker-end="url(#arr-blue)" />
+
+    <!-- Center Callout Pill -->
+    <rect x="75" y="126" width="265" height="42" rx="5" fill="#f8fafc" stroke="#cbd5e1" stroke-width="1.2" />
+    <text x="207" y="143" font-size="10.5" font-weight="700" fill="#0f172a" text-anchor="middle">&#8220;What do I actually need?&#8221;</text>
+    <text x="207" y="159" font-size="9" fill="#475569" text-anchor="middle">Keep my dependency surface strictly narrow</text>
+
+    <!-- Narrow Interface Box -->
+    <rect x="35" y="190" width="345" height="46" rx="6" fill="#e0f2fe" stroke="#0284c7" stroke-width="1.5" />
+    <text x="207" y="211" font-size="12" font-weight="700" fill="#0369a1" text-anchor="middle">Narrow Role-Specific Interface</text>
+    <text x="207" y="226" font-size="9.5" class="code-font" fill="#0284c7" text-anchor="middle">interface Printer { void print(Document d); }</text>
+
+    <!-- Bottom Failure Mode Box -->
+    <rect x="20" y="252" width="375" height="66" rx="6" fill="#f8fafc" stroke="#e2e8f0" stroke-width="1" />
+    <text x="32" y="271" font-size="10" font-weight="700" fill="#b91c1c">&#9888; ISP Violation Primary Failure Mode:</text>
+    <text x="32" y="289" font-size="9" fill="#475569">&#8226; Bloated interfaces force callers to depend on unneeded APIs</text>
+    <text x="32" y="305" font-size="9" fill="#475569">&#8226; Results in recompilation churn, bloated mocks, and tight coupling</text>
+  </g>
+
+  <!-- RIGHT CARD: CALLEE-CENTRIC (LSP) -->
+  <g transform="translate(475, 65)">
+    <!-- Card Base -->
+    <rect width="415" height="335" rx="10" fill="#ffffff" stroke="#c4b5fd" stroke-width="1.5" filter="url(#shadow)" />
+    
+    <!-- Card Header Banner -->
+    <rect width="415" height="48" rx="10" fill="#faf5ff" />
+    <rect y="38" width="415" height="10" fill="#faf5ff" />
+    <line x1="0" y1="48" x2="415" y2="48" stroke="#e9d5ff" stroke-width="1" />
+    <text x="207" y="24" font-size="13" font-weight="800" fill="#6b21a8" text-anchor="middle">LISKOV SUBSTITUTION PRINCIPLE (LSP)</text>
+    <text x="207" y="40" font-size="10" font-weight="600" fill="#9333ea" text-anchor="middle">PERSPECTIVE: THE CALLEE (SUBTYPE EXECUTING OUTWARD)</text>
+
+    <!-- Base Contract Box -->
+    <rect x="35" y="65" width="345" height="46" rx="6" fill="#f3e8ff" stroke="#9333ea" stroke-width="1.5" />
+    <text x="207" y="86" font-size="12" font-weight="700" fill="#581c87" text-anchor="middle">Abstract Supertype / Base Contract</text>
+    <text x="207" y="101" font-size="9.5" class="code-font" fill="#7e22ce" text-anchor="middle">interface Account { void withdraw(BigDecimal amt); }</text>
+
+    <!-- Upward Arrow (Subtype pointing up to Supertype contract) -->
+    <line x1="207" y1="190" x2="207" y2="113" stroke="#9333ea" stroke-width="2" marker-end="url(#arr-purple)" />
+
+    <!-- Center Callout Pill -->
+    <rect x="75" y="126" width="265" height="42" rx="5" fill="#f8fafc" stroke="#cbd5e1" stroke-width="1.2" />
+    <text x="207" y="143" font-size="10.5" font-weight="700" fill="#0f172a" text-anchor="middle">&#8220;Can I safely replace base anywhere?&#8221;</text>
+    <text x="207" y="159" font-size="9" fill="#475569" text-anchor="middle">Subtype must honor all behavioral invariants &amp; promises</text>
+
+    <!-- Concrete Subtype Box -->
+    <rect x="35" y="190" width="345" height="46" rx="6" fill="#faf5ff" stroke="#a855f7" stroke-width="1.2" />
+    <text x="207" y="211" font-size="12" font-weight="700" fill="#581c87" text-anchor="middle">Concrete Subtype / Implementer</text>
+    <text x="207" y="226" font-size="9.5" fill="#7e22ce" text-anchor="middle">(e.g., CheckingAccount &#8226; fulfills balance reduction postcondition)</text>
+
+    <!-- Bottom Failure Mode Box -->
+    <rect x="20" y="252" width="375" height="66" rx="6" fill="#f8fafc" stroke="#e2e8f0" stroke-width="1" />
+    <text x="32" y="271" font-size="10" font-weight="700" fill="#b91c1c">&#9888; LSP Violation Primary Failure Mode:</text>
+    <text x="32" y="289" font-size="9" fill="#475569">&#8226; Throwing UnsupportedOperationException on inherited methods</text>
+    <text x="32" y="305" font-size="9" fill="#475569">&#8226; Breaking postconditions, returning surprise nulls, runtime explosions</text>
+  </g>
+</svg>

@@ -1,0 +1,315 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>ISP vs. LSP: How They Are Related in Software Design | jeetprakash</title>
+  
+  <!-- SEO & Crawler Directives -->
+  <meta name="description" content="While often blurred together in SOLID design discussions, ISP and LSP govern fundamentally different dimensions of software architecture, caller-centric dependencies versus callee-centric invariants. Here is how satisfying one doesn&#39;t guarantee the other, and why breaking ISP is the primary cause for LSP runtime violations.">
+  <meta name="author" content="Jeet Prakash">
+  <meta name="robots" content="index, follow, max-snippet:-1, max-image-preview:large, max-video-preview:-1">
+  <link rel="canonical" href="https://jeetprakash.github.io/posts/2026/11/isp-vs-lsp-how-they-are-related/">
+
+  <!-- Favicon & Mobile Icons -->
+  <link rel="icon" type="image/jpeg" href="../../../../assets/images/favicon.jpg">
+  <link rel="apple-touch-icon" href="../../../../assets/images/favicon.jpg">
+  <meta name="theme-color" content="#2563eb">
+
+  <!-- Open Graph Meta Tags -->
+  <meta property="og:site_name" content="jeetprakash">
+  <meta property="og:title" content="ISP vs. LSP: How They Are Related in Software Design | jeetprakash">
+  <meta property="og:description" content="While often blurred together in SOLID design discussions, ISP and LSP govern fundamentally different dimensions of software architecture, caller-centric dependencies versus callee-centric invariants. Here is how satisfying one doesn&#39;t guarantee the other, and why breaking ISP is the primary cause for LSP runtime violations.">
+  <meta property="og:url" content="https://jeetprakash.github.io/posts/2026/11/isp-vs-lsp-how-they-are-related/">
+  <meta property="og:type" content="article">
+  <meta property="og:locale" content="en_US">
+  <meta property="og:image" content="https://jeetprakash.github.io/assets/images/header-placeholder.svg">
+  <meta property="og:image:alt" content="ISP vs. LSP: How They Are Related in Software Design | jeetprakash">
+  <meta property="article:published_time" content="2026-11-01">
+  <meta property="article:modified_time" content="2026-11-01">
+  <meta property="article:author" content="Jeet Prakash">
+  <meta property="article:tag" content="solid">
+  <meta property="article:tag" content="design-patterns">
+  <meta property="article:tag" content="oop">
+  <meta property="article:tag" content="clean-code">
+  <meta property="article:tag" content="java">
+
+  <!-- Twitter Card Tags -->
+  <meta name="twitter:card" content="summary_large_image">
+  <meta name="twitter:site" content="@jeetprakash_">
+  <meta name="twitter:creator" content="@jeetprakash_">
+  <meta name="twitter:title" content="ISP vs. LSP: How They Are Related in Software Design | jeetprakash">
+  <meta name="twitter:description" content="While often blurred together in SOLID design discussions, ISP and LSP govern fundamentally different dimensions of software architecture, caller-centric dependencies versus callee-centric invariants. Here is how satisfying one doesn&#39;t guarantee the other, and why breaking ISP is the primary cause for LSP runtime violations.">
+  <meta name="twitter:image" content="https://jeetprakash.github.io/assets/images/header-placeholder.svg">
+  <meta name="twitter:image:alt" content="ISP vs. LSP: How They Are Related in Software Design | jeetprakash">
+
+  <!-- Schema.org JSON-LD Structured Data -->
+  <script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "BlogPosting",
+  "headline": "ISP vs. LSP: How They Are Related in Software Design",
+  "description": "While often blurred together in SOLID design discussions, ISP and LSP govern fundamentally different dimensions of software architecture, caller-centric dependencies versus callee-centric invariants. Here is how satisfying one doesn't guarantee the other, and why breaking ISP is the primary cause for LSP runtime violations.",
+  "datePublished": "2026-11-01",
+  "dateModified": "2026-11-01",
+  "mainEntityOfPage": {
+    "@type": "WebPage",
+    "@id": "https://jeetprakash.github.io/posts/2026/11/isp-vs-lsp-how-they-are-related/"
+  },
+  "author": {
+    "@type": "Person",
+    "name": "Jeet Prakash",
+    "url": "https://jeetprakash.github.io/portfolio/"
+  },
+  "publisher": {
+    "@type": "Person",
+    "name": "Jeet Prakash",
+    "url": "https://jeetprakash.github.io/"
+  },
+  "image": "https://jeetprakash.github.io/assets/images/header-placeholder.svg",
+  "keywords": "solid, design-patterns, oop, clean-code, java"
+}
+  </script>
+  <script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "BreadcrumbList",
+  "itemListElement": [
+    {
+      "@type": "ListItem",
+      "position": 1,
+      "name": "Home",
+      "item": "https://jeetprakash.github.io/"
+    },
+    {
+      "@type": "ListItem",
+      "position": 2,
+      "name": "Posts",
+      "item": "https://jeetprakash.github.io/"
+    },
+    {
+      "@type": "ListItem",
+      "position": 3,
+      "name": "ISP vs. LSP: How They Are Related in Software Design",
+      "item": "https://jeetprakash.github.io/posts/2026/11/isp-vs-lsp-how-they-are-related/"
+    }
+  ]
+}
+  </script>
+
+  <!-- Google Fonts: Inter & Fira Code -->
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Fira+Code:wght@400;500;600&family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+
+  <!-- Highlight.js Light Syntax Highlighting Theme -->
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/highlight.js/11.9.0/styles/github.min.css">
+
+  <!-- Flat Design System Stylesheet -->
+  <link rel="stylesheet" href="../../../../css/style.css">
+</head>
+<body>
+
+  <!-- Site Header & Flat Navigation Bar -->
+  <header class="site-header">
+    <div class="brand-section">
+      <div>
+        <h1 class="brand-title"><a href="../../../../">jeetprakash</a></h1>
+        <p class="brand-subtitle">Software Engineering &bull; Dev Musings &bull; Code Projects</p>
+      </div>
+    </div>
+    
+    <nav class="flat-nav" aria-label="Main Navigation">
+      <a href="../../../../" class="nav-link ">All Posts</a>
+      <a href="../../../../tags/" class="nav-link ">Tags</a>
+      <a href="../../../../tag/devMusings/" class="nav-link special-musing ">#devMusings</a>
+      <a href="../../../../tag/devRants/" class="nav-link special-rant ">#devRants</a>
+      <a href="../../../../projects/" class="nav-link ">Projects</a>
+      <a href="../../../../portfolio/" class="nav-link ">Portfolio</a>
+    </nav>
+  </header>
+
+  <!-- Pre-rendered Main Content (Visible in View Page Source) -->
+  <main id="app" class="site-main">
+    
+      <a href="../../../../" class="back-btn">&larr; Back to Posts</a>
+      <article class="post-detail">
+        <header class="post-detail-header">
+          <h1 class="post-detail-title">ISP vs. LSP: How They Are Related in Software Design</h1>
+          <div class="post-meta-bar">
+            <div class="post-meta-dates">
+              <span>Published: <time datetime="2026-11-01">Nov 1, 2026</time></span>
+              
+            </div>
+            <div class="post-tags-list">
+              <a href="../../../../tag/solid/" class="tag-badge">#solid</a> <a href="../../../../tag/design-patterns/" class="tag-badge">#design-patterns</a> <a href="../../../../tag/oop/" class="tag-badge">#oop</a> <a href="../../../../tag/clean-code/" class="tag-badge">#clean-code</a> <a href="../../../../tag/java/" class="tag-badge">#java</a>
+            </div>
+          </div>
+          <div class="post-preface-box">While often blurred together in SOLID design discussions, ISP and LSP govern fundamentally different dimensions of software architecture, caller-centric dependencies versus callee-centric invariants. Here is how satisfying one doesn't guarantee the other, and why breaking ISP is the primary cause for LSP runtime violations.</div>
+        </header>
+        
+        <div class="post-content">
+          <p>When we study SOLID design principles, two terms often get blurred together: the <strong>Liskov Substitution Principle (LSP)</strong> and the <strong>Interface Segregation Principle (ISP)</strong>.</p>
+<p>Because both deal with interfaces, subtyping, and keeping abstractions clean, a common misconception emerges: <em>“If I segregate my interfaces properly, won&#39;t Liskov substitution take care of itself automatically?”</em></p>
+<p>The short answer is <strong>no</strong>.</p>
+<hr>
+<h2>The Core Split: Caller Demands vs. Callee Behavior</h2>
+<p>To distinguish ISP from LSP, you have to look at <strong>who holds the contract</strong>:</p>
+<p><img src="./isp-vs-lsp-perspectives.svg" alt="Contract Duality: Caller-Centric ISP vs. Callee-Centric LSP"></p>
+<ul>
+<li><strong>Interface Segregation Principle (ISP):</strong> Focuses on the <strong>caller</strong> looking inward. It asks: <em>Is the client forced to depend on methods it may not use?</em></li>
+<li><strong>Liskov Substitution Principle (LSP):</strong> Focuses on the <strong>callee</strong> executing outward. It asks: <em>Does this subtype really preserve the behavioral invariants its parent type?</em></li>
+</ul>
+<div class="table-container"><table><thead><tr>
+<th>Principle</th>
+<th>Perspective</th>
+<th>Question It Asks</th>
+<th>Primary Failure Mode</th>
+</tr>
+</thead><tbody><tr>
+<td><strong>ISP</strong></td>
+<td><strong>Caller</strong> (Client-centric)</td>
+<td><em>&quot;Why am I seeing APIs I don&#39;t use?&quot;</em></td>
+<td>Unnecessary coupling, recompilation overhead, bloated mocks.</td>
+</tr>
+<tr>
+<td><strong>LSP</strong></td>
+<td><strong>Callee</strong> (Subtype-centric)</td>
+<td><em>&quot;Can I safely replace my base type everywhere?&quot;</em></td>
+<td>Runtime explosions, contract breaches, surprise <code>NPE</code>s.</td>
+</tr>
+</tbody></table></div><hr>
+<h2>Why Satisfying One Does NOT Satisfy the Other</h2>
+<p>Because ISP addresses structure while LSP addresses runtime semantics, you can satisfy either principle while completely violating the other.</p>
+<h3>Scenario A: ISP is Satisfied, but LSP is Broken</h3>
+<p>An interface can be hyper-focused, minimal, and tailored to a specific client role, yet a rogue subtype can still destroy the abstraction&#39;s semantics.</p>
+<pre><code class="language-java">// Perfectly segregated, client-focused role interface (ISP Satisfied)
+public interface Account {
+    void withdraw(BigDecimal amount);
+    BigDecimal getBalance();
+}
+
+// Subtype violates behavioral invariants (LSP Violated)
+public class ReadOnlySavingsAccount implements Account {
+    private BigDecimal balance;
+
+    @Override
+    public void withdraw(BigDecimal amount) {
+        // Explodes at runtime, breaking the implicit contract of Account
+        throw new UnsupportedOperationException(&quot;Withdrawals not allowed on this account&quot;);
+    }
+
+    @Override
+    public BigDecimal getBalance() {
+        return balance;
+    }
+}
+</code></pre>
+<pre><code class="language-java">// The Caller:
+public class FeeDeductionService {
+    public void applyMaintenanceFee(Account account, BigDecimal fee) {
+        // Precondition implied by Account: calling withdraw() decreases balance
+        if (account.getBalance().compareTo(fee) &gt;= 0) {
+            account.withdraw(fee); // BOOM: UnsupportedOperationException
+        }
+    }
+}
+</code></pre>
+<ul>
+<li><strong>ISP status:</strong> Passed. The caller needs balance checks and withdrawals, and the interface provides exactly that. No bloated printer/scanner methods exist.</li>
+<li><strong>LSP status:</strong> Failed. <code>ReadOnlySavingsAccount</code> cannot be substituted for <code>Account</code> without breaking program correctness.</li>
+</ul>
+<hr>
+<h3>Scenario B: LSP is Satisfied, but ISP is Broken</h3>
+<p>Conversely, you can build a massive, bloated interface where every implementer is powerful enough to implement every single method correctly without violating any invariants.</p>
+<pre><code class="language-java">// Monolithic interface (ISP Violated)
+public interface MultiFunctionDevice {
+    void print(Document doc);
+    void scan(Document doc);
+    void fax(Document doc);
+    void staple(Document doc);
+}
+
+// Enterprise-grade hardware implementing everything faithfully (LSP Satisfied)
+public class EnterpriseOfficeHub implements MultiFunctionDevice {
+    @Override public void print(Document doc) { /* prints accurately */ }
+    @Override public void scan(Document doc)  { /* scans accurately */ }
+    @Override public void fax(Document doc)   { /* faxes accurately */ }
+    @Override public void staple(Document doc){ /* staples accurately */ }
+}
+
+public class HighEndWorkstationPrinter implements MultiFunctionDevice {
+    @Override public void print(Document doc) { /* prints accurately */ }
+    @Override public void scan(Document doc)  { /* scans accurately */ }
+    @Override public void fax(Document doc)   { /* faxes accurately */ }
+    @Override public void staple(Document doc){ /* staples accurately */ }
+}
+</code></pre>
+<pre><code class="language-java">// The Caller:
+public class InvoiceBillingService {
+    private final MultiFunctionDevice device;
+
+    public InvoiceBillingService(MultiFunctionDevice device) {
+        this.device = device;
+    }
+
+    public void process(List&lt;Document&gt; invoices) {
+        for (Document invoice : invoices) {
+            device.print(invoice); // Only ever calls print()
+        }
+    }
+}
+</code></pre>
+<ul>
+<li><strong>LSP status:</strong> Passed. You can swap <code>EnterpriseOfficeHub</code> and <code>HighEndWorkstationPrinter</code> interchangeably anywhere in the system without changing program correctness.</li>
+<li><strong>ISP status:</strong> Failed. <code>InvoiceBillingService</code> depends on a fat interface. If the security team updates <code>fax()</code> signature to mandate an authorization token, <code>InvoiceBillingService</code> is forced to recompile and redeploy despite never transmitting a fax.</li>
+</ul>
+<hr>
+<h2>The Domino Effect: How Breaking ISP Triggers LSP Violations</h2>
+<p>While ISP and LSP are logically independent, <strong>they are causally correlated in legacy codebases</strong>. Violating ISP creates the exact pressure that leads developers to break LSP.</p>
+<p>Here is the lifecycle of when it happens:</p>
+<p><img src="./domino-effect-isp-violation-to-lsp-breach.svg" alt="The Domino Effect: How Fat Interfaces Force Liskov Breaches"></p>
+<pre><code class="language-java">// The forced implementation:
+public class CiBotWorker implements Worker {
+    @Override public void code() { /* run build/lint */ }
+    @Override public void reviewPr() { /* post bot comment */ }
+
+    @Override
+    public void deployToProd() {
+        // Forced to implement due to ISP violation -&gt; results in an LSP breach
+        throw new UnsupportedOperationException(&quot;Bots cannot trigger prod deployments&quot;);
+    }
+
+    @Override
+    public void approveBudget() {
+        // Stubbed out / no-op
+    }
+}
+</code></pre>
+<p>When an interface forces an implementing class to fulfill duties it has no business handling, we are forced to write dummy methods, return empty strings, or throw <code>UnsupportedOperationException</code>.</p>
+<p>The structural flaw (<strong>ISP</strong>) directly generated the behavioral trap (<strong>LSP</strong>).</p>
+<hr>
+<h2>The Design Remedy</h2>
+<p>The path to clean architecture involves aligning the caller&#39;s requirements with fine-grained interfaces, which in turn gives every callee clean boundaries to maintain.</p>
+<p><img src="./design-remedy-segregated-interfaces.svg" alt="The Design Remedy: Role Interfaces and True Substitutability"></p>
+<ol>
+<li><strong>Role Interfaces for Callers (ISP):</strong> Clients depend only on the sliced capabilities they consume (<code>Printer</code>, <code>Withdrawable</code>).</li>
+<li><strong>True Substitutability for Callees (LSP):</strong> Subtypes only commit to contracts they can 100% fulfill. If an account cannot be withdrawn from, it simply does not implement <code>Withdrawable</code>.</li>
+</ol>
+<p>ISP cures bloated call-sites; LSP protects behavioral integrity. Use ISP to do away unnecessary expectations so your implementations never have an excuse to break LSP.</p>
+
+        </div>
+      </article>
+    
+  </main>
+
+  <!-- Site Footer -->
+  <footer class="site-footer">
+    <p>&copy; 2026 Jeet Prakash &bull; Hosted on <a href="https://pages.github.com/" target="_blank" rel="noopener">GitHub Pages</a></p>
+  </footer>
+
+  <!-- Syntax Highlighting Script -->
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/highlight.js/11.9.0/highlight.min.js"></script>
+  <script>document.addEventListener('DOMContentLoaded', () => hljs.highlightAll());</script>
+</body>
+</html>
