@@ -4,10 +4,8 @@ slug: isp-vs-lsp-how-they-are-related
 date: "2026-11-01"
 tags:
   - solid
-  - design-patterns
   - oop
   - clean-code
-  - java
 preface: "While often blurred together in SOLID design discussions, ISP and LSP govern fundamentally different dimensions of software architecture, caller-centric dependencies versus callee-centric invariants. Here is how satisfying one doesn't guarantee the other, and why breaking ISP is the primary cause for LSP runtime violations."
 ---
 

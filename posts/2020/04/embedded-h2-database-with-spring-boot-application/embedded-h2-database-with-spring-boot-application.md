@@ -4,9 +4,8 @@ slug: embedded-h2-database-with-spring-boot-application
 date: "2020-04-26"
 tags:
   - h2
-  - spring boot
+  - spring-boot
   - database
-  - embedded
 preface: "Using H2 database as an embedded DB for java based desktop applications"
 ---
 

@@ -119,16 +119,6 @@
     <priority>0.5</priority>
   </url>
   <url>
-    <loc>https://jeetprakash.github.io/tag/design/</loc>
-    <changefreq>weekly</changefreq>
-    <priority>0.5</priority>
-  </url>
-  <url>
-    <loc>https://jeetprakash.github.io/tag/design patterns/</loc>
-    <changefreq>weekly</changefreq>
-    <priority>0.5</priority>
-  </url>
-  <url>
     <loc>https://jeetprakash.github.io/tag/design-patterns/</loc>
     <changefreq>weekly</changefreq>
     <priority>0.5</priority>
@@ -140,11 +130,6 @@
   </url>
   <url>
     <loc>https://jeetprakash.github.io/tag/eclipse-mosquitto/</loc>
-    <changefreq>weekly</changefreq>
-    <priority>0.5</priority>
-  </url>
-  <url>
-    <loc>https://jeetprakash.github.io/tag/embedded/</loc>
     <changefreq>weekly</changefreq>
     <priority>0.5</priority>
   </url>
@@ -164,7 +149,7 @@
     <priority>0.5</priority>
   </url>
   <url>
-    <loc>https://jeetprakash.github.io/tag/horizontal scaling/</loc>
+    <loc>https://jeetprakash.github.io/tag/horizontal-scaling/</loc>
     <changefreq>weekly</changefreq>
     <priority>0.5</priority>
   </url>
@@ -180,11 +165,6 @@
   </url>
   <url>
     <loc>https://jeetprakash.github.io/tag/kubernetes/</loc>
-    <changefreq>weekly</changefreq>
-    <priority>0.5</priority>
-  </url>
-  <url>
-    <loc>https://jeetprakash.github.io/tag/messaging/</loc>
     <changefreq>weekly</changefreq>
     <priority>0.5</priority>
   </url>
@@ -219,11 +199,6 @@
     <priority>0.5</priority>
   </url>
   <url>
-    <loc>https://jeetprakash.github.io/tag/patterns/</loc>
-    <changefreq>weekly</changefreq>
-    <priority>0.5</priority>
-  </url>
-  <url>
     <loc>https://jeetprakash.github.io/tag/performance/</loc>
     <changefreq>weekly</changefreq>
     <priority>0.5</priority>
@@ -239,17 +214,7 @@
     <priority>0.5</priority>
   </url>
   <url>
-    <loc>https://jeetprakash.github.io/tag/real-time/</loc>
-    <changefreq>weekly</changefreq>
-    <priority>0.5</priority>
-  </url>
-  <url>
     <loc>https://jeetprakash.github.io/tag/scalability/</loc>
-    <changefreq>weekly</changefreq>
-    <priority>0.5</priority>
-  </url>
-  <url>
-    <loc>https://jeetprakash.github.io/tag/software/</loc>
     <changefreq>weekly</changefreq>
     <priority>0.5</priority>
   </url>
@@ -264,7 +229,7 @@
     <priority>0.5</priority>
   </url>
   <url>
-    <loc>https://jeetprakash.github.io/tag/spring boot/</loc>
+    <loc>https://jeetprakash.github.io/tag/spring-boot/</loc>
     <changefreq>weekly</changefreq>
     <priority>0.5</priority>
   </url>
@@ -274,7 +239,7 @@
     <priority>0.5</priority>
   </url>
   <url>
-    <loc>https://jeetprakash.github.io/tag/vertical scaling/</loc>
+    <loc>https://jeetprakash.github.io/tag/vertical-scaling/</loc>
     <changefreq>weekly</changefreq>
     <priority>0.5</priority>
   </url>

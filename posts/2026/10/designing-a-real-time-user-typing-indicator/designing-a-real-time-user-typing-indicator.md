@@ -5,8 +5,7 @@ date: "2026-10-04"
 tags:
   - websockets
   - distributed-systems
-  - real-time
-  - messaging
+  - pub-sub
 preface: "Delivering real-time \"typing...\" indicator across a network sounds simple, but naive implementations may quickly crush servers and battery life. Lets have a dive into WebSocket streaming, client-side throttling, and TTL-driven leases."
 ---
 

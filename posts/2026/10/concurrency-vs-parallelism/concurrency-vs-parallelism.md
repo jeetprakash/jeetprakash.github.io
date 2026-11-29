@@ -8,7 +8,6 @@ tags:
   - architecture
   - multithreading
   - performance
-  - system-design
 preface: "While often used interchangeably, concurrency and parallelism represent fundamentally distinct paradigms in software architecture. Lets get into single-core interleaving, multi-core execution, and what different does it make whether your workload is I/O-bound or CPU-bound."
 ---
 

@@ -19,10 +19,8 @@
     "preface": "While often blurred together in SOLID design discussions, ISP and LSP govern fundamentally different dimensions of software architecture, caller-centric dependencies versus callee-centric invariants. Here is how satisfying one doesn't guarantee the other, and why breaking ISP is the primary cause for LSP runtime violations.",
     "tags": [
       "solid",
-      "design-patterns",
       "oop",
-      "clean-code",
-      "java"
+      "clean-code"
     ],
     "file": "posts/2026/11/isp-vs-lsp-how-they-are-related/isp-vs-lsp-how-they-are-related.md",
     "url": "posts/2026/11/isp-vs-lsp-how-they-are-related/"
@@ -37,8 +35,7 @@
       "parallelism",
       "architecture",
       "multithreading",
-      "performance",
-      "system-design"
+      "performance"
     ],
     "file": "posts/2026/10/concurrency-vs-parallelism/concurrency-vs-parallelism.md",
     "url": "posts/2026/10/concurrency-vs-parallelism/"
@@ -51,8 +48,7 @@
     "tags": [
       "websockets",
       "distributed-systems",
-      "real-time",
-      "messaging"
+      "pub-sub"
     ],
     "file": "posts/2026/10/designing-a-real-time-user-typing-indicator/designing-a-real-time-user-typing-indicator.md",
     "url": "posts/2026/10/designing-a-real-time-user-typing-indicator/"
@@ -112,8 +108,8 @@
     "tags": [
       "scalability",
       "architecture",
-      "horizontal scaling",
-      "vertical scaling"
+      "horizontal-scaling",
+      "vertical-scaling"
     ],
     "headerImage": null,
     "file": "posts/2020/05/what-is-application-scalability/what-is-application-scalability.md",
@@ -126,9 +122,8 @@
     "preface": "Using H2 database as an embedded DB for java based desktop applications",
     "tags": [
       "h2",
-      "spring boot",
-      "database",
-      "embedded"
+      "spring-boot",
+      "database"
     ],
     "headerImage": null,
     "file": "posts/2020/04/embedded-h2-database-with-spring-boot-application/embedded-h2-database-with-spring-boot-application.md",
@@ -169,10 +164,7 @@
     "date": "2020-04-26",
     "preface": "Why should we care about using design patterns in our projects?",
     "tags": [
-      "design patterns",
-      "software",
-      "design",
-      "patterns"
+      "design-patterns"
     ],
     "headerImage": null,
     "file": "posts/2020/04/why-design-patterns/why-design-patterns.md",

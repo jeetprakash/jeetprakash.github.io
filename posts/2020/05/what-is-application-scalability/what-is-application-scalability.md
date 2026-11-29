@@ -5,8 +5,8 @@ date: "2020-05-30"
 tags:
   - scalability
   - architecture
-  - horizontal scaling
-  - vertical scaling
+  - horizontal-scaling
+  - vertical-scaling
 preface: "What to do when your application starts trending and then drowning in a huge load?"
 ---
 

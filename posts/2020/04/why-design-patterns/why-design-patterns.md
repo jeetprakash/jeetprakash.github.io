@@ -3,10 +3,7 @@ title: "Why Design Patterns?"
 slug: why-design-patterns
 date: "2020-04-26"
 tags:
-  - design patterns
-  - software
-  - design
-  - patterns
+  - design-patterns
 preface: "Why should we care about using design patterns in our projects?"
 ---
 
