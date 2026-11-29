@@ -203,7 +203,6 @@ SELECT * FROM users WHERE id BETWEEN 10001 AND 20000;
 COPY users TO &#39;/tmp/users_export.csv&#39; WITH (FORMAT csv, HEADER true);
 
 -- Client-side: streams to your local machine via psql (no superuser needed)
--- Run this from the psql shell:
 -- \copy users TO &#39;./users_export.csv&#39; WITH (FORMAT csv, HEADER true)
 </code></pre>
 <p>Once the data is a flat file, you can process it line-by-line using a streaming script or a distributed framework (like Apache Spark) without making a single additional query to the live database.</p>
