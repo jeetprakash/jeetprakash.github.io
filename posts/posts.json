@@ -1,5 +1,18 @@
 [
   {
+    "slug": "processing-large-db-tables-safely",
+    "title": "Processing 100 Million Rows Without Taking Down Your Database",
+    "date": "2026-11-29",
+    "preface": "A naive SELECT * on a 100-million-row table will lock your database, exhaust memory, and spike disk I/O — taking down your production system in the process.",
+    "tags": [
+      "database",
+      "backend",
+      "performance"
+    ],
+    "file": "posts/2026/11/processing-large-db-tables-safely/processing-large-db-tables-safely.md",
+    "url": "posts/2026/11/processing-large-db-tables-safely/"
+  },
+  {
     "slug": "isp-vs-lsp-how-they-are-related",
     "title": "ISP vs. LSP: How They Are Related in Software Design",
     "date": "2026-11-01",

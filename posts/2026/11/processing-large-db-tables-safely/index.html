@@ -1,0 +1,250 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Processing 100 Million Rows Without Taking Down Your Database | jeetprakash</title>
+  
+  <!-- SEO & Crawler Directives -->
+  <meta name="description" content="A naive SELECT * on a 100-million-row table will lock your database, exhaust memory, and spike disk I/O — taking down your production system in the process.">
+  <meta name="author" content="Jeet Prakash">
+  <meta name="robots" content="index, follow, max-snippet:-1, max-image-preview:large, max-video-preview:-1">
+  <link rel="canonical" href="https://jeetprakash.github.io/posts/2026/11/processing-large-db-tables-safely/">
+
+  <!-- Favicon & Mobile Icons -->
+  <link rel="icon" type="image/jpeg" href="../../../../assets/images/favicon.jpg">
+  <link rel="apple-touch-icon" href="../../../../assets/images/favicon.jpg">
+  <meta name="theme-color" content="#2563eb">
+
+  <!-- Open Graph Meta Tags -->
+  <meta property="og:site_name" content="jeetprakash">
+  <meta property="og:title" content="Processing 100 Million Rows Without Taking Down Your Database | jeetprakash">
+  <meta property="og:description" content="A naive SELECT * on a 100-million-row table will lock your database, exhaust memory, and spike disk I/O — taking down your production system in the process.">
+  <meta property="og:url" content="https://jeetprakash.github.io/posts/2026/11/processing-large-db-tables-safely/">
+  <meta property="og:type" content="article">
+  <meta property="og:locale" content="en_US">
+  <meta property="og:image" content="https://jeetprakash.github.io/assets/images/header-placeholder.svg">
+  <meta property="og:image:alt" content="Processing 100 Million Rows Without Taking Down Your Database | jeetprakash">
+  <meta property="article:published_time" content="2026-11-29">
+  <meta property="article:modified_time" content="2026-11-29">
+  <meta property="article:author" content="Jeet Prakash">
+  <meta property="article:tag" content="database">
+  <meta property="article:tag" content="backend">
+  <meta property="article:tag" content="performance">
+
+  <!-- Twitter Card Tags -->
+  <meta name="twitter:card" content="summary_large_image">
+  <meta name="twitter:site" content="@jeetprakash_">
+  <meta name="twitter:creator" content="@jeetprakash_">
+  <meta name="twitter:title" content="Processing 100 Million Rows Without Taking Down Your Database | jeetprakash">
+  <meta name="twitter:description" content="A naive SELECT * on a 100-million-row table will lock your database, exhaust memory, and spike disk I/O — taking down your production system in the process.">
+  <meta name="twitter:image" content="https://jeetprakash.github.io/assets/images/header-placeholder.svg">
+  <meta name="twitter:image:alt" content="Processing 100 Million Rows Without Taking Down Your Database | jeetprakash">
+
+  <!-- Schema.org JSON-LD Structured Data -->
+  <script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "BlogPosting",
+  "headline": "Processing 100 Million Rows Without Taking Down Your Database",
+  "description": "A naive SELECT * on a 100-million-row table will lock your database, exhaust memory, and spike disk I/O — taking down your production system in the process.",
+  "datePublished": "2026-11-29",
+  "dateModified": "2026-11-29",
+  "mainEntityOfPage": {
+    "@type": "WebPage",
+    "@id": "https://jeetprakash.github.io/posts/2026/11/processing-large-db-tables-safely/"
+  },
+  "author": {
+    "@type": "Person",
+    "name": "Jeet Prakash",
+    "url": "https://jeetprakash.github.io/portfolio/"
+  },
+  "publisher": {
+    "@type": "Person",
+    "name": "Jeet Prakash",
+    "url": "https://jeetprakash.github.io/"
+  },
+  "image": "https://jeetprakash.github.io/assets/images/header-placeholder.svg",
+  "keywords": "database, backend, performance"
+}
+  </script>
+  <script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "BreadcrumbList",
+  "itemListElement": [
+    {
+      "@type": "ListItem",
+      "position": 1,
+      "name": "Home",
+      "item": "https://jeetprakash.github.io/"
+    },
+    {
+      "@type": "ListItem",
+      "position": 2,
+      "name": "Posts",
+      "item": "https://jeetprakash.github.io/"
+    },
+    {
+      "@type": "ListItem",
+      "position": 3,
+      "name": "Processing 100 Million Rows Without Taking Down Your Database",
+      "item": "https://jeetprakash.github.io/posts/2026/11/processing-large-db-tables-safely/"
+    }
+  ]
+}
+  </script>
+
+  <!-- Google Fonts: Inter & Fira Code -->
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Fira+Code:wght@400;500;600&family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+
+  <!-- Highlight.js Light Syntax Highlighting Theme -->
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/highlight.js/11.9.0/styles/github.min.css">
+
+  <!-- Flat Design System Stylesheet -->
+  <link rel="stylesheet" href="../../../../css/style.css">
+</head>
+<body>
+
+  <!-- Site Header & Flat Navigation Bar -->
+  <header class="site-header">
+    <div class="brand-section">
+      <div>
+        <h1 class="brand-title"><a href="../../../../">jeetprakash</a></h1>
+        <p class="brand-subtitle">Software Engineering &bull; Dev Musings &bull; Code Projects</p>
+      </div>
+    </div>
+    
+    <nav class="flat-nav" aria-label="Main Navigation">
+      <a href="../../../../" class="nav-link ">All Posts</a>
+      <a href="../../../../tags/" class="nav-link ">Tags</a>
+      <a href="../../../../tag/devMusings/" class="nav-link special-musing ">#devMusings</a>
+      <a href="../../../../tag/devRants/" class="nav-link special-rant ">#devRants</a>
+      <a href="../../../../projects/" class="nav-link ">Projects</a>
+      <a href="../../../../portfolio/" class="nav-link ">Portfolio</a>
+    </nav>
+  </header>
+
+  <!-- Pre-rendered Main Content (Visible in View Page Source) -->
+  <main id="app" class="site-main">
+    
+      <a href="../../../../" class="back-btn">&larr; Back to Posts</a>
+      <article class="post-detail">
+        <header class="post-detail-header">
+          <h1 class="post-detail-title">Processing 100 Million Rows Without Taking Down Your Database</h1>
+          <div class="post-meta-bar">
+            <div class="post-meta-dates">
+              <span>Published: <time datetime="2026-11-29">Nov 29, 2026</time></span>
+              
+            </div>
+            <div class="post-tags-list">
+              <a href="../../../../tag/database/" class="tag-badge">#database</a> <a href="../../../../tag/backend/" class="tag-badge">#backend</a> <a href="../../../../tag/performance/" class="tag-badge">#performance</a>
+            </div>
+          </div>
+          <div class="post-preface-box">A naive SELECT * on a 100-million-row table will lock your database, exhaust memory, and spike disk I/O — taking down your production system in the process.</div>
+        </header>
+        
+        <div class="post-content">
+          <p>Imagine you are handed this task: <em>&quot;We need to run a data migration / audit / analytics job that touches every row in our <code>users</code> table — all 100 million of them.&quot;</em></p>
+<p>Your first instinct might be to write a quick <code>SELECT * FROM users</code> and loop over the results. That instinct is wrong, and in a live production environment, it can be catastrophic.</p>
+<p>A full table scan at that scale will saturate shared I/O bandwidth, evict your entire working set from the buffer pool (replacing hot, frequently-accessed pages with cold bulk data), and peg CPU from the sheer volume of row transfers — causing query timeouts for real users within seconds. The danger is not primarily about locking; it is about resource starvation.</p>
+<p>The correct solution requires thinking on two fronts: <strong>isolation</strong> (where you read from) and <strong>throttling</strong> (how you read). Here are the four strategies that cover every situation.</p>
+<hr>
+<p><img src="./strategy-overview.svg" alt="Strategy overview diagram"></p>
+<hr>
+<h3>Strategy 1: A Better Approach — Use a Replica (Physical Isolation)</h3>
+<p>The absolute safest way to protect production traffic is to avoid touching the production primary database altogether.</p>
+<ul>
+<li><strong>Read Replica:</strong> If your database has an asynchronous read replica, run your process there. The primary database continues handling live writes and critical reads unaffected. Keep in mind that async replicas carry <strong>replication lag</strong> — your batch job may be reading data that is a few seconds (or more) behind the primary, so factor that in if strict consistency matters for your use case.</li>
+<li><strong>Database Backup / Snapshot:</strong> Spin up a temporary database instance from your latest nightly backup, run your heavy batch process against that isolated instance, and then tear it down.</li>
+</ul>
+<p>This is the gold standard because it offers a hard guarantee: <strong>your batch job is physically incapable of affecting primary database performance</strong>, no matter how aggressive or poorly-written it is.</p>
+<hr>
+<h3>Strategy 2: If You Must Use Production — Chunking &amp; Throttling</h3>
+<p>If you don&#39;t have a replica and must query the live primary, you must break the 100 million rows into small, digestible batches and introduce artificial pauses.</p>
+<h4>A. Keyset Pagination (Cursor-based)</h4>
+<p>Never use <code>LIMIT 1000 OFFSET 500000</code>. As <code>OFFSET</code> grows, the database still has to scan through all those previous half-million rows and discard them, causing severe disk I/O lag.</p>
+<p>Instead, sort by an indexed sequential ID (like an auto-incrementing integer or a sequential UUID) and filter by it:</p>
+<pre><code class="language-sql">-- Step 1: Get the first batch
+SELECT * FROM users WHERE id &gt; 0 ORDER BY id ASC LIMIT 5000;
+
+-- Step 2: Extract the last ID from that batch (e.g., 5023), then request the next
+SELECT * FROM users WHERE id &gt; 5023 ORDER BY id ASC LIMIT 5000;
+</code></pre>
+<p>Each query performs an O(log n) B-tree seek to find the starting point, then a sequential scan of exactly N rows. The seek cost stays constant regardless of how deep you are into the table — which is the key advantage over <code>OFFSET</code>-based pagination where the full skip must be re-scanned every time.</p>
+<h4>B. Fixed-Interval Partitioning (ID Range Splitting)</h4>
+<p>If your IDs are tightly sequential with few gaps, you can calculate the minimum and maximum IDs in the table and partition the workload cleanly without tracking the last cursor:</p>
+<pre><code class="language-sql">-- Worker 1
+SELECT * FROM users WHERE id BETWEEN 1 AND 10000;
+-- Worker 2
+SELECT * FROM users WHERE id BETWEEN 10001 AND 20000;
+</code></pre>
+<p>This approach is especially useful if you want to parallelize processing across multiple workers or threads, since each partition is fully independent.</p>
+<h4>C. The &quot;Cool-Down&quot; Adaptive Throttle</h4>
+<p>Between each batch execution, explicitly tell your script to sleep (e.g., <code>time.sleep(0.1)</code>). This allows the database engine a fraction of a second to flush its queues and handle any incoming production queries that accumulated.</p>
+<p>A batch job that runs in 2 hours instead of 90 minutes — but doesn&#39;t cause a single production incident — is infinitely more valuable.</p>
+<hr>
+<h3>Strategy 3: Database-Level Isolation Guards</h3>
+<p>To ensure your processing script behaves like a second-class citizen to live users, fine-tune the connection properties.</p>
+<ul>
+<li><strong>Read Uncommitted (Dirty Reads):</strong> In <strong>SQL Server</strong> and <strong>MySQL</strong>, setting your transaction isolation level to <code>READ UNCOMMITTED</code> (or the SQL Server-specific <code>NOLOCK</code>) prevents your reads from acquiring shared locks, allowing writers to proceed unblocked. However, this comes with caveats: <code>NOLOCK</code> in SQL Server is particularly dangerous — it can return <strong>phantom or duplicate rows</strong> during page splits as the scan progresses. In <strong>PostgreSQL</strong>, <code>READ UNCOMMITTED</code> is silently elevated to <code>READ COMMITTED</code> because Postgres&#39;s MVCC architecture makes dirty reads impossible by design. On Postgres, reads are already non-blocking by default; no special isolation level is needed.</li>
+<li><strong>Low-Priority Resource Queues:</strong> Modern databases like PostgreSQL allow you to set strict resource configurations per session. You can limit the batch processing user&#39;s max memory or CPU worker usage so it never steals resources from the main application pool.</li>
+<li><strong>Low-Level Streaming Cursors:</strong> Instead of loading an entire batch into application memory, use a server-side streaming cursor. This keeps memory footprint flat on both the application and the database server by holding a pointer and streaming records sequentially.</li>
+</ul>
+<p>These guards are best used as a complement to Strategy 2, not as a standalone approach.</p>
+<hr>
+<h3>Strategy 4: Export to Flat Files First</h3>
+<p>Instead of processing rows live inside the database, offload the workload entirely to a text file.</p>
+<p>Databases are highly optimized for bulk raw exports. Running a native utility like PostgreSQL&#39;s <code>COPY</code> or MySQL&#39;s <code>SELECT INTO OUTFILE</code> still performs a full sequential scan internally, but it bypasses the per-row wire protocol overhead — binary format transfers are significantly faster than issuing equivalent SQL queries row-by-row. This streams the 100 million rows directly into a compressed CSV file on disk or an object storage bucket (like AWS S3).</p>
+<p>There are two variants of the PostgreSQL <code>COPY</code> command worth knowing:</p>
+<pre><code class="language-sql">-- Server-side: writes a file on the database server (requires superuser)
+COPY users TO &#39;/tmp/users_export.csv&#39; WITH (FORMAT csv, HEADER true);
+
+-- Client-side: streams to your local machine via psql (no superuser needed)
+-- Run this from the psql shell:
+-- \copy users TO &#39;./users_export.csv&#39; WITH (FORMAT csv, HEADER true)
+</code></pre>
+<p>Once the data is a flat file, you can process it line-by-line using a streaming script or a distributed framework (like Apache Spark) without making a single additional query to the live database.</p>
+<p>This is the preferred approach for large one-off migrations or analytics pipelines where freshness is not a strict real-time requirement.</p>
+<hr>
+<h3>Conclusion</h3>
+<p>The right strategy depends on your infrastructure and how quickly you need the job done:</p>
+<div class="table-container"><table><thead><tr>
+<th>Situation</th>
+<th>Recommended Strategy</th>
+</tr>
+</thead><tbody><tr>
+<td>Read replica is available</td>
+<td>Strategy 1 — always</td>
+</tr>
+<tr>
+<td>No replica, production only</td>
+<td>Strategy 2 + 3 combined</td>
+</tr>
+<tr>
+<td>One-off large export / migration</td>
+<td>Strategy 4</td>
+</tr>
+<tr>
+<td>Parallel processing needed</td>
+<td>Strategy 2B (ID range) + 3</td>
+</tr>
+</tbody></table></div><p>The common thread across all four is the same: <strong>never treat a 100-million-row table as a single unit of work</strong>. Break it down, isolate your reads, and always give production traffic the right of way.</p>
+
+        </div>
+      </article>
+    
+  </main>
+
+  <!-- Site Footer -->
+  <footer class="site-footer">
+    <p>&copy; 2026 Jeet Prakash &bull; Hosted on <a href="https://pages.github.com/" target="_blank" rel="noopener">GitHub Pages</a></p>
+  </footer>
+
+  <!-- Syntax Highlighting Script -->
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/highlight.js/11.9.0/highlight.min.js"></script>
+  <script>document.addEventListener('DOMContentLoaded', () => hljs.highlightAll());</script>
+</body>
+</html>

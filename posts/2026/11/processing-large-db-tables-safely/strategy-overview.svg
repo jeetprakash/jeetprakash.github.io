@@ -1,0 +1,81 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 760 520" width="100%" height="100%" font-family="'JetBrains Mono', 'Courier New', monospace">
+  <!-- Background -->
+  <rect width="760" height="520" fill="#0d1117" rx="12"/>
+
+  <!-- Title -->
+  <text x="380" y="40" text-anchor="middle" fill="#c9d1d9" font-size="14" font-weight="bold">Processing 100M Rows Safely — Strategy Map</text>
+
+  <!-- ===== STRATEGY 1 ===== -->
+  <rect x="40" y="68" width="200" height="130" rx="8" fill="#161b22" stroke="#238636" stroke-width="1.5"/>
+  <text x="140" y="90" text-anchor="middle" fill="#3fb950" font-size="11" font-weight="bold">Strategy 1</text>
+  <text x="140" y="106" text-anchor="middle" fill="#8b949e" font-size="10">Physical Isolation</text>
+  <line x1="60" y1="116" x2="220" y2="116" stroke="#238636" stroke-width="0.5" opacity="0.4"/>
+  <circle cx="60" cy="135" r="4" fill="#3fb950"/>
+  <text x="74" y="139" fill="#c9d1d9" font-size="10">Read Replica</text>
+  <circle cx="60" cy="158" r="4" fill="#3fb950"/>
+  <text x="74" y="162" fill="#c9d1d9" font-size="10">DB Snapshot Instance</text>
+  <rect x="52" y="174" width="176" height="18" rx="4" fill="#0d2d13"/>
+  <text x="140" y="186" text-anchor="middle" fill="#3fb950" font-size="9">&#9733; A Better Approach</text>
+
+  <!-- ===== STRATEGY 2 ===== -->
+  <rect x="280" y="68" width="200" height="190" rx="8" fill="#161b22" stroke="#1f6feb" stroke-width="1.5"/>
+  <text x="380" y="90" text-anchor="middle" fill="#58a6ff" font-size="11" font-weight="bold">Strategy 2</text>
+  <text x="380" y="106" text-anchor="middle" fill="#8b949e" font-size="10">Chunking &amp; Throttling</text>
+  <line x1="300" y1="116" x2="460" y2="116" stroke="#1f6feb" stroke-width="0.5" opacity="0.4"/>
+  <circle cx="300" cy="135" r="4" fill="#58a6ff"/>
+  <text x="314" y="139" fill="#c9d1d9" font-size="10">Keyset Pagination</text>
+  <text x="314" y="152" fill="#8b949e" font-size="9">  WHERE id &gt; last_id LIMIT N</text>
+  <circle cx="300" cy="170" r="4" fill="#58a6ff"/>
+  <text x="314" y="174" fill="#c9d1d9" font-size="10">ID Range Splitting</text>
+  <text x="314" y="187" fill="#8b949e" font-size="9">  BETWEEN min AND max</text>
+  <circle cx="300" cy="205" r="4" fill="#58a6ff"/>
+  <text x="314" y="209" fill="#c9d1d9" font-size="10">Cool-Down Throttle</text>
+  <text x="314" y="222" fill="#8b949e" font-size="9">  sleep(0.1) between batches</text>
+  <rect x="292" y="236" width="176" height="16" rx="4" fill="#0c1f3a"/>
+  <text x="380" y="248" text-anchor="middle" fill="#58a6ff" font-size="9">Use when no replica exists</text>
+
+  <!-- ===== STRATEGY 3 ===== -->
+  <rect x="520" y="68" width="200" height="160" rx="8" fill="#161b22" stroke="#9e6a03" stroke-width="1.5"/>
+  <text x="620" y="90" text-anchor="middle" fill="#d29922" font-size="11" font-weight="bold">Strategy 3</text>
+  <text x="620" y="106" text-anchor="middle" fill="#8b949e" font-size="10">DB-Level Isolation Guards</text>
+  <line x1="540" y1="116" x2="700" y2="116" stroke="#9e6a03" stroke-width="0.5" opacity="0.4"/>
+  <circle cx="540" cy="135" r="4" fill="#d29922"/>
+  <text x="554" y="139" fill="#c9d1d9" font-size="10">READ UNCOMMITTED</text>
+  <circle cx="540" cy="158" r="4" fill="#d29922"/>
+  <text x="554" y="162" fill="#c9d1d9" font-size="10">Resource Quotas</text>
+  <text x="554" y="175" fill="#8b949e" font-size="9">  CPU/mem limits per session</text>
+  <circle cx="540" cy="193" r="4" fill="#d29922"/>
+  <text x="554" y="197" fill="#c9d1d9" font-size="10">Server-Side Cursors</text>
+  <text x="554" y="210" fill="#8b949e" font-size="9">  Streaming, flat memory</text>
+
+  <!-- ===== STRATEGY 4 ===== -->
+  <rect x="160" y="310" width="440" height="130" rx="8" fill="#161b22" stroke="#6e40c9" stroke-width="1.5"/>
+  <text x="380" y="332" text-anchor="middle" fill="#a371f7" font-size="11" font-weight="bold">Strategy 4</text>
+  <text x="380" y="348" text-anchor="middle" fill="#8b949e" font-size="10">Export to Flat Files First</text>
+  <line x1="180" y1="358" x2="580" y2="358" stroke="#6e40c9" stroke-width="0.5" opacity="0.4"/>
+
+  <!-- Pipeline boxes -->
+  <rect x="186" y="368" width="96" height="32" rx="6" fill="#21143a"/>
+  <text x="234" y="384" text-anchor="middle" fill="#a371f7" font-size="9" font-weight="bold">Live DB</text>
+  <text x="234" y="395" text-anchor="middle" fill="#8b949e" font-size="8">COPY / SELECT INTO</text>
+
+  <text x="302" y="390" text-anchor="middle" fill="#6e40c9" font-size="16">&#8594;</text>
+
+  <rect x="316" y="368" width="96" height="32" rx="6" fill="#21143a"/>
+  <text x="364" y="384" text-anchor="middle" fill="#a371f7" font-size="9" font-weight="bold">Flat File / S3</text>
+  <text x="364" y="395" text-anchor="middle" fill="#8b949e" font-size="8">CSV / Parquet</text>
+
+  <text x="432" y="390" text-anchor="middle" fill="#6e40c9" font-size="16">&#8594;</text>
+
+  <rect x="446" y="368" width="108" height="32" rx="6" fill="#21143a"/>
+  <text x="500" y="384" text-anchor="middle" fill="#a371f7" font-size="9" font-weight="bold">Process Offline</text>
+  <text x="500" y="395" text-anchor="middle" fill="#8b949e" font-size="8">Spark / stream script</text>
+
+  <rect x="186" y="410" width="368" height="20" rx="4" fill="#180d30"/>
+  <text x="380" y="424" text-anchor="middle" fill="#a371f7" font-size="9">Zero additional queries to live DB after export</text>
+
+  <!-- Bottom rule-of-thumb -->
+  <rect x="40" y="466" width="680" height="40" rx="8" fill="#161b22" stroke="#30363d" stroke-width="1"/>
+  <text x="380" y="482" text-anchor="middle" fill="#8b949e" font-size="10" font-weight="bold">Decision Rule</text>
+  <text x="380" y="498" text-anchor="middle" fill="#c9d1d9" font-size="10">Replica available? &#8594; Strategy 1. Must use prod? &#8594; Strategy 2 + 3. Huge one-off export? &#8594; Strategy 4.</text>
+</svg>
