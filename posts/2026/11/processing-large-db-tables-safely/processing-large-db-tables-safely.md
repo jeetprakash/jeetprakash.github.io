@@ -100,7 +100,6 @@ There are two variants of the PostgreSQL `COPY` command worth knowing:
 COPY users TO '/tmp/users_export.csv' WITH (FORMAT csv, HEADER true);
 
 -- Client-side: streams to your local machine via psql (no superuser needed)
--- Run this from the psql shell:
 -- \copy users TO './users_export.csv' WITH (FORMAT csv, HEADER true)
 ```
 
